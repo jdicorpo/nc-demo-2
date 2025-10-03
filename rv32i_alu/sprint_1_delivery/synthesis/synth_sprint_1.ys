@@ -1,0 +1,28 @@
+# synth_sprint_1.ys - Complete Yosys synthesis script for Sprint 1
+
+# Read design
+read_verilog ../rtl/rv32i_alu_sprint_1.v
+
+# Set hierarchy
+hierarchy -check -top rv32i_alu_sprint_1
+
+# High-level synthesis
+proc; opt; fsm; opt; memory; opt
+
+# Technology mapping
+techmap; opt
+
+# ABC optimization for area and timing
+abc -g cmos; opt; clean
+
+# Generate reports
+stat > reports/area_report.txt
+check > reports/check_report.txt
+
+# Write synthesized netlist
+write_verilog -noattr ../netlist/rv32i_alu_sprint_1_synth.v
+
+# Print summary
+echo "Synthesis completed successfully"
+echo "Netlist: ../netlist/rv32i_alu_sprint_1_synth.v"
+echo "Reports: reports/"

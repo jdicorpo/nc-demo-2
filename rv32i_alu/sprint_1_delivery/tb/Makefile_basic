@@ -1,0 +1,40 @@
+# Basic Makefile for RV32I ALU Sprint 1 Verification (without PyUVM)
+SIM ?= icarus
+MODULE = test_basic_cocotb
+TOPLEVEL = rv32i_alu_sprint_1
+
+# RTL sources
+ifeq ($(GATE_SIM),1)
+    VERILOG_SOURCES = $(PWD)/../netlist/rv32i_alu_sprint_1_synth.v
+else
+    VERILOG_SOURCES = $(PWD)/../rtl/rv32i_alu_sprint_1.v
+endif
+
+# Icarus specific settings
+ifeq ($(SIM),icarus)
+    COMPILE_ARGS += -g2012 -Wall
+endif
+
+# Enable waveforms
+WAVES = 1
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
+
+# Test targets
+test_basic: 
+	$(MAKE) -f Makefile_basic SIM=$(SIM) TESTCASE=test_basic_operations
+
+test_directed:
+	$(MAKE) -f Makefile_basic SIM=$(SIM) TESTCASE=test_directed_cases
+
+test_random:
+	$(MAKE) -f Makefile_basic SIM=$(SIM) TESTCASE=test_random_operations
+
+test_all:
+	$(MAKE) -f Makefile_basic test_basic
+	$(MAKE) -f Makefile_basic test_directed
+	$(MAKE) -f Makefile_basic test_random
+
+# Gate-level simulation
+test_gate:
+	$(MAKE) -f Makefile_basic GATE_SIM=1 test_all

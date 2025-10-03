@@ -1,0 +1,36 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2024  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Loaded SDC plugin
+
+-- Parsing `../rtl/rv32i_alu_sprint_1.v' using frontend ` -vlog2k' --
+
+1. Executing Verilog-2005 frontend: ../rtl/rv32i_alu_sprint_1.v
+Parsing Verilog input from `../rtl/rv32i_alu_sprint_1.v' to AST representation.
+Storing AST representation for module `$abstract\rv32i_alu_sprint_1'.
+Successfully finished Verilog frontend.
+
+-- Executing script file `-' --
+
+2. Printing statistics.
+
+=== $abstract\rv32i_alu_sprint_1 ===
+
+   Number of wires:                  0
+   Number of wire bits:              0
+   Number of public wires:           0
+   Number of public wire bits:       0
+   Number of ports:                  0
+   Number of port bits:              0
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
+
+End of script. Logfile hash: 8b686dffd1, CPU: user 0.02s system 0.01s, MEM: 30.64 MB peak
+Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Time spent: 71% 2x read_verilog (0 sec), 27% 1x stat (0 sec), ...
